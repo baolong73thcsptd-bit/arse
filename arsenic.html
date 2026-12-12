@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenic (As) - Nguyên tố Hóa học Số 33</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --electron: #38bdf8;
+            --danger: #ef4444;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header & Hero */
+        header {
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .element-box {
+            display: inline-block;
+            width: 140px;
+            height: 140px;
+            border: 3px solid var(--accent);
+            border-radius: 12px;
+            padding: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+        }
+
+        .element-number {
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .element-symbol {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .element-weight {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1050px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Atom Model Section */
+        .atom-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+
+        .atom-canvas-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas#atomCanvas {
+            background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(15,23,42,0) 70%);
+            border-radius: 50%;
+        }
+
+        .atom-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .atom-info h2 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .shell-badges {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--electron);
+            color: var(--electron);
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .btn-control {
+            background: var(--bg-dark);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .btn-control:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .card h2 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        ul {
+            list-style-position: inside;
+            color: var(--text-muted);
+        }
+
+        ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        ul li strong {
+            color: var(--text-main);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .warning-box h3 {
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        td {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td:first-child {
+            color: var(--text-muted);
+        }
+
+        td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="element-box">
+            <div class="element-number">33</div>
+            <div class="element-symbol">As</div>
+            <div class="element-weight">74.922</div>
+        </div>
+        <h1>Nguyên tố Arsenic (Thạch tín)</h1>
+        <p>Á kim thuộc nhóm VA trong bảng tuần hoàn — Nổi tiếng với độc tính cao nhưng đóng vai trò thiết yếu trong công nghệ bán dẫn hiện đại.</p>
+    </header>
+
+    <nav>
+        <button class="active" onclick="filterSection('all', this)">Tất cả thông tin</button>
+        <button onclick="filterSection('model', this)">Mô hình nguyên tử</button>
+        <button onclick="filterSection('properties', this)">Tính chất hóa lý</button>
+        <button onclick="filterSection('applications', this)">Ứng dụng</button>
+        <button onclick="filterSection('toxicity', this)">Độc tính & An toàn</button>
+    </nav>
+
+    <main class="container">
+        <!-- Interactive Bohr Atom Model -->
+        <section class="atom-section section-item" data-category="model">
+            <div class="atom-canvas-wrapper">
+                <canvas id="atomCanvas" width="320" height="320"></canvas>
+            </div>
+            <div class="atom-info">
+                <h2>Mô hình Nguyên tử Bohr (33 Electron)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 0.8rem;">
+                    Hạt nhân của đồng vị bền duy nhất <strong>⁷⁵As</strong> gồm <strong>33 proton</strong> và <strong>42 neutron</strong>, được bao quanh bởi 33 electron phân bố trên 4 lớp vỏ quỹ đạo.
+                </p>
+                <div class="shell-badges">
+                    <span class="badge">Lớp K (n=1): 2e⁻</span>
+                    <span class="badge">Lớp L (n=2): 8e⁻</span>
+                    <span class="badge">Lớp M (n=3): 18e⁻</span>
+                    <span class="badge" style="border-color: var(--accent); color: var(--accent); background: rgba(16,185,129,0.15);">Lớp N (n=4 - Hóa trị): 5e⁻</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    * 5 electron ở lớp ngoài cùng (4s² 4p³) quyết định tính chất hóa học đặc trưng và các số oxi hóa phổ biến (-3, +3, +5) của Arsenic.
+                </p>
+                <div class="controls">
+                    <button class="btn-control" id="toggleAnimBtn" onclick="toggleAnimation()">⏸ Tạm dừng chuyển động</button>
+                    <button class="btn-control" onclick="changeSpeed()">⚡ Đổi tốc độ quay</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid">
+            <!-- Card 1 -->
+            <div class="card section-item" data-category="properties">
+                <h2>Thông số cơ bản</h2>
+                <table>
+                    <tr><td>Số hiệu nguyên tử</td><td>33</td></tr>
+                    <tr><td>Phân loại</td><td>Á kim (Metalloid)</td></tr>
+                    <tr><td>Nhóm / Chu kỳ</td><td>Nhóm 15 (VA) / Chu kỳ 4</td></tr>
+                    <tr><td>Cấu hình electron</td><td>[Ar] 3d¹⁰ 4s² 4p³</td></tr>
+                    <tr><td>Điểm thăng hoa</td><td>615 °C (1,139 °F)</td></tr>
+                    <tr><td>Mật độ (ở 20°C)</td><td>5.727 g/cm³</td></tr>
+                </table>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card section-item" data-category="properties">
+                <h2>Đặc điểm & Dạng thù hình</h2>
+                <ul>
+                    <li><strong>Arsenic xám:</strong> Dạng phổ biến và ổn định nhất, cấu trúc tinh thể mặt thoi, có ánh kim, giòn và dẫn điện kém.</li>
+                    <li><strong>Arsenic vàng:</strong> Dạng phân tử tứ diện (As₄), mềm, giống sáp, không ổn định và dễ chuyển sang dạng xám khi gặp ánh sáng.</li>
+                    <li><strong>Arsenic đen:</strong> Cấu trúc vô định hình, tính chất trung gian giữa dạng xám và vàng.</li>
+                    <li><strong>Lịch sử:</strong> Được Albertus Magnus phân lập lần đầu tiên vào khoảng năm 1250.</li>
+                </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card section-item" data-category="applications">
+                <h2>Ứng dụng công nghiệp</h2>
+                <ul>
+                    <li><strong>Chất bán dẫn:</strong> Gallium arsenide (GaAs) dùng trong vi mạch tốc độ cao, đèn LED và pin mặt trời.</li>
+                    <li><strong>Hợp kim:</strong> Thêm vào chì để tăng độ cứng cho đạn dược và lưới ắc quy axit-chì.</li>
+                    <li><strong>Bảo quản gỗ:</strong> Cromat đồng arsenat (CCA) từng được dùng rộng rãi để chống mối mọt (nay bị hạn chế).</li>
+                    <li><strong>Y học:</strong> Arsenic trioxide (As₂O₃) được dùng trong phác đồ điều trị một số bệnh bạch cầu cấp tính.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Warning Section -->
+        <div class="warning-box section-item" data-category="toxicity">
+            <h3>⚠️ Cảnh báo Độc tính & Sức khỏe</h3>
+            <p style="margin-bottom: 0.8rem;">
+                Arsenic vô cơ là chất gây ung thư nhóm 1 ở người và cực kỳ độc hại khi nhiễm qua đường tiêu hóa hoặc hô hấp.
+            </p>
+            <ul>
+                <li><strong>Nguồn phơi nhiễm chính:</strong> Nước ngầm bị ô nhiễm tự nhiên, khai thác khoáng sản và thuốc trừ sâu cũ.</li>
+                <li><strong>Tác hại:</strong> Ngộ độc cấp tính gây nôn mửa, suy nội tạng; phơi nhiễm lâu dài gây tổn thương da, ung thư phổi, bàng quang và da.</li>
+                <li><strong>Tiêu chuẩn nước uống (WHO):</strong> Giới hạn tối đa cho phép là 10 microgam/lít (10 ppb).</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>Tài liệu giáo dục & tra cứu hóa học cơ bản về nguyên tố Arsenic (As).</p>
+    </footer>
+
+    <script>
+        // Tab filtering
+        function filterSection(category, btn) {
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const items = document.querySelectorAll('.section-item');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = item.classList.contains('atom-section') ? 'flex' : 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Interactive Atom Canvas Animation
+        const canvas = document.getElementById('atomCanvas');
+        const ctx = canvas.getContext('2d');
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        // Shells: [electronCount, radius, speedMultiplier, color]
+        const shells = [
+            { count: 2, radius: 42, speed: 0.025, color: '#38bdf8' },
+            { count: 8, radius: 75, speed: -0.018, color: '#38bdf8' },
+            { count: 18, radius: 110, speed: 0.012, color: '#38bdf8' },
+            { count: 5, radius: 145, speed: -0.009, color: '#10b981' } // Valence shell
+        ];
+
+        let angleOffset = 0;
+        let isRunning = true;
+        let speedLevel = 1;
+
+        function drawAtom() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw orbits
+            shells.forEach(shell => {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, shell.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+            });
+
+            // Draw Nucleus
+            const gradient = ctx.createRadialGradient(centerX - 4, centerY - 4, 2, centerX, centerY, 20);
+            gradient.addColorStop(0, '#34d399');
+            gradient.addColorStop(1, '#059669');
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 18, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('33p 42n', centerX, centerY);
+
+            // Draw Electrons
+            shells.forEach(shell => {
+                for (let i = 0; i < shell.count; i++) {
+                    const angle = (i * 2 * Math.PI / shell.count) + (angleOffset * shell.speed * speedLevel);
+                    const x = centerX + shell.radius * Math.cos(angle);
+                    const y = centerY + shell.radius * Math.sin(angle);
+
+                    // Glow effect
+                    ctx.beginPath();
+                    ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+                    ctx.fillStyle = shell.color === '#10b981' ? 'rgba(16, 185, 129, 0.35)' : 'rgba(56, 189, 248, 0.3)';
+                    ctx.fill();
+
+                    // Core electron dot
+                    ctx.beginPath();
+                    ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+                    ctx.fillStyle = shell.color;
+                    ctx.fill();
+                }
+            });
+
+            if (isRunning) {
+                angleOffset += 1;
+            }
+            requestAnimationFrame(drawAtom);
+        }
+
+        function toggleAnimation() {
+            isRunning = !isRunning;
+            const btn = document.getElementById('toggleAnimBtn');
+            btn.textContent = isRunning ? '⏸ Tạm dừng chuyển động' : '▶ Tiếp tục chuyển động';
+        }
+
+        function changeSpeed() {
+            speedLevel = speedLevel === 1 ? 2.5 : (speedLevel === 2.5 ? 0.4 : 1);
+        }
+
+        drawAtom();
+    </script>
+</body>
+</html>
